@@ -105,18 +105,18 @@ export function AnimatedFooter({
         <div className="tfoot-grid">
           <div className="tfoot-cta-col tfoot-rev" style={{ ["--d" as string]: "0ms" }}>
             <h2 className="tfoot-headline">
-              Yukingizni
+              Bu sayt
               <br />
-              bugun yo‘lga
+              sotiladi.
               <br />
-              <span className="is-cobalt">chiqaramiz.</span>
+              <span className="is-cobalt">Bog‘laning.</span>
             </h2>
             <button
               type="button"
               onClick={() => onOpenInquiry()}
               className="tfoot-cta-btn"
             >
-              Narx so‘rash
+              Aloqaga chiqish
               <ArrowUpRight className="w-4 h-4" />
             </button>
           </div>
@@ -165,14 +165,14 @@ export function AnimatedFooter({
           </div>
 
           <div className="tfoot-col tfoot-rev" style={{ ["--d" as string]: "230ms" }}>
-            <h3 className="tfoot-col-title">Aloqa</h3>
+            <h3 className="tfoot-col-title">Bu sayt sotiladi · Aloqa</h3>
             <div className="tfoot-contacts">
               <button
                 type="button"
                 className="tfoot-contact-btn"
-                onClick={() => copyContact("phone", "+998 71 200 45 00")}
+                onClick={() => copyContact("phone", "+998978601413")}
               >
-                <span className="tabular-nums">+998 71 200 45 00</span>
+                <span className="tabular-nums">+998978601413</span>
                 <span className="tfoot-copy-badge">
                   {copied === "phone" ? (
                     <>
@@ -189,9 +189,9 @@ export function AnimatedFooter({
               <button
                 type="button"
                 className="tfoot-contact-btn"
-                onClick={() => copyContact("email", "dispatch@truktransport.uz")}
+                onClick={() => copyContact("email", "akbarislomxonov9@gmail.com")}
               >
-                <span>dispatch@truktransport.uz</span>
+                <span>akbarislomxonov9@gmail.com</span>
                 <span className="tfoot-copy-badge">
                   {copied === "email" ? (
                     <>
@@ -206,7 +206,7 @@ export function AnimatedFooter({
               </button>
 
               <p className="tfoot-address">
-                Toshkent shahri, O‘zbekiston · 24/7 dispetcher xizmati
+                Bu sayt sotiladi · Aloqa uchun qo‘ng‘iroq qiling yoki yozing
               </p>
             </div>
           </div>
@@ -246,9 +246,44 @@ export function AnimatedFooter({
           </div>
         </div>
 
-        {/* Katta animatsiyali logotip so‘zi */}
-        <div className="tfoot-word-mask" aria-hidden="true">
-          <div className="tfoot-big-word">TRUK TRANSPORT</div>
+        {/* Doimiy to‘liq 360° aylanuvchi 3D TRUK TRANSPORT logotipi */}
+        <div className="tfoot-word-stage" aria-label="Truk transport">
+          <div className="tfoot-seal" aria-hidden="true">
+            <svg viewBox="0 0 120 120" className="tfoot-seal-svg">
+              <defs>
+                <path
+                  id="tfoot-seal-ring"
+                  d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"
+                />
+              </defs>
+              <text className="tfoot-seal-text">
+                <textPath href="#tfoot-seal-ring" startOffset="0%" textLength="284">
+                  TRUK TRANSPORT • TRUK TRANSPORT •
+                </textPath>
+              </text>
+            </svg>
+            <span className="tfoot-seal-core">TT</span>
+          </div>
+
+          <div className="tfoot-drum-viewport" aria-hidden="true">
+            <div className="tfoot-drum">
+              <div className="tfoot-drum-face is-cream">TRUK TRANSPORT</div>
+              <div className="tfoot-drum-face is-terra">TRUK TRANSPORT</div>
+              <div className="tfoot-drum-face is-cobalt">TRUK TRANSPORT</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Pastki uzluksiz aylanuvchi yuguruvchi nom tasmasi */}
+        <div className="tfoot-word-ribbon" aria-hidden="true">
+          <div className="tfoot-word-ribbon-track">
+            {Array.from({ length: 8 }).map((_, idx) => (
+              <span key={idx} className="tfoot-word-ribbon-item">
+                TRUK TRANSPORT
+                <span className="tfoot-word-ribbon-sep" />
+              </span>
+            ))}
+          </div>
         </div>
 
         {/* Eng pastki satr */}

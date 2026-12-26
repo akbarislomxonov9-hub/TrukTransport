@@ -11,6 +11,8 @@ const CHAPTERS: ChapterItem[] = [
   { id: "video-reel", label: "Video lavha" },
   { id: "kalkulyator", label: "Kalkulyator" },
   { id: "marshrutlar", label: "Yo‘laklar" },
+  { id: "globus", label: "3D Globus" },
+  { id: "kuzatuv", label: "Kuzatuv" },
   { id: "jarayon", label: "Jarayon" },
   { id: "flot", label: "Avtopark" },
   { id: "natijalar", label: "Natijalar" },

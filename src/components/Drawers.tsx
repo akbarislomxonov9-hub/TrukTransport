@@ -179,6 +179,44 @@ export function MenuDrawer({
               type="button"
               onClick={() => {
                 onClose();
+                document.getElementById("globus")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="group flex items-center justify-between py-3.5 border-b border-white/12 text-left text-white hover:text-[#2f63ff] transition-colors cursor-pointer"
+            >
+              <span
+                className="text-2xl uppercase leading-none"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                3D Globus
+              </span>
+              <span className="text-xs font-mono text-white/50 group-hover:text-[#2f63ff] tabular-nums">
+                07
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                document.getElementById("kuzatuv")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="group flex items-center justify-between py-3.5 border-b border-white/12 text-left text-white hover:text-[#2f63ff] transition-colors cursor-pointer"
+            >
+              <span
+                className="text-2xl uppercase leading-none"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                Kuzatuv
+              </span>
+              <span className="text-xs font-mono text-white/50 group-hover:text-[#2f63ff] tabular-nums">
+                08
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
                 document.getElementById("flot")?.scrollIntoView({ behavior: "smooth" });
               }}
               className="group flex items-center justify-between py-3.5 border-b border-white/12 text-left text-white hover:text-[#2f63ff] transition-colors cursor-pointer"
@@ -190,7 +228,7 @@ export function MenuDrawer({
                 Avtopark
               </span>
               <span className="text-xs font-mono text-white/50 group-hover:text-[#2f63ff] tabular-nums">
-                07
+                09
               </span>
             </button>
 
@@ -209,7 +247,7 @@ export function MenuDrawer({
                 Aloqa
               </span>
               <span className="text-xs font-mono text-white/50 group-hover:text-[#2f63ff] tabular-nums">
-                08
+                10
               </span>
             </button>
 
@@ -248,8 +286,10 @@ export function MenuDrawer({
           >
             Hamkorlik qilish
           </button>
-          <div className="text-xs text-white/45">
-            dispatch@truktransport.uz
+          <div className="text-xs text-white/60 leading-relaxed">
+            <div>Bu sayt sotiladi — Aloqa:</div>
+            <div className="mt-1 font-mono text-white/90 tabular-nums">+998978601413</div>
+            <div className="font-mono text-white/90">akbarislomxonov9@gmail.com</div>
           </div>
         </div>
       </div>

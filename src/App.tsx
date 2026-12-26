@@ -11,6 +11,8 @@ import { FleetShowcase } from "./components/FleetShowcase";
 import { ResultsAndFaq } from "./components/ResultsAndFaq";
 import { SectionRail } from "./components/SectionRail";
 import { HighwayDivider, ScrollTopOrb } from "./components/MotionEffects";
+import { CargoJourneyTracker } from "./components/CargoJourneyTracker";
+import { GlobalLogisticsGlobe } from "./components/GlobalLogisticsGlobe";
 
 const VIDEO_1080 =
   "https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/409763c0-95f4-49d3-a601-dc564d55072b.mp4";
@@ -674,7 +676,15 @@ export default function App() {
 
       <CorridorMap onOpenInquiry={openInquiryFor} />
 
-      <HighwayDivider tone="dark" label="6 BOSQICHLI JARAYON" />
+      <HighwayDivider tone="dark" label="3D GLOBAL GLOBUS" />
+
+      <GlobalLogisticsGlobe />
+
+      <HighwayDivider tone="dark" reverse label="YUK YO‘LI SIMULYATORI" />
+
+      <CargoJourneyTracker onOpenInquiry={openInquiryFor} />
+
+      <HighwayDivider tone="dark" reverse label="6 BOSQICHLI JARAYON" />
 
       <ProcessTimeline />
 

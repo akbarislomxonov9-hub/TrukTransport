@@ -127,8 +127,8 @@ export const DEPOT_BOXES: DepotBoxSpec[] = [
     eyebrow: "07 / DISPETCHER",
     titlePrefix: "Narx",
     titleAccent: "kerakmi?",
-    body: "Manba, manzil va yuk hajmini yuboring — aniq marshrut va qulay narxni tezda hisoblab beramiz.",
-    ctaLabel: "dispatch@truktransport.uz",
+    body: "Bu sayt sotiladi! Aloqa uchun: +998978601413 yoki quyidagi elektron pochtaga yozing.",
+    ctaLabel: "akbarislomxonov9@gmail.com",
     menuLabel: "Narx so‘rashni ochish",
   },
   {
