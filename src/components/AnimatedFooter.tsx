@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUp, ArrowUpRight, Check, Copy } from "lucide-react";
+import { AmbientTruckVideo } from "./AmbientTruckVideo";
 
 interface AnimatedFooterProps {
   services: { id: string; label: string }[];
@@ -85,11 +86,14 @@ export function AnimatedFooter({
     <footer
       id="aloqa"
       ref={footerRef}
-      className={`tfoot${inView ? " is-inview" : ""}`}
+      className={`tfoot tk-has-ambient${inView ? " is-inview" : ""}`}
       aria-label="Truk transport quyi qismi va aloqa"
     >
+      <AmbientTruckVideo src="https://assets.mixkit.co/videos/17228/17228-720.mp4" opacity={0.16} />
+      <div className="tk-ambient-scrim is-dark" aria-hidden="true" />
+
       {/* Uzluksiz aylanuvchi yuguruvchi satr (marquee) */}
-      <div className="tfoot-marquee" aria-hidden="true">
+      <div className="tfoot-marquee tk-above-ambient" aria-hidden="true">
         <div className="tfoot-marquee-track">
           {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
             <span key={`${item}-${idx}`} className="tfoot-marquee-item">
@@ -100,7 +104,7 @@ export function AnimatedFooter({
         </div>
       </div>
 
-      <div className="tfoot-inner">
+      <div className="tfoot-inner tk-above-ambient">
         {/* Yuqori asosiy qism */}
         <div className="tfoot-grid">
           <div className="tfoot-cta-col tfoot-rev" style={{ ["--d" as string]: "0ms" }}>

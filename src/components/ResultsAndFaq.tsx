@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { Reveal } from "./ScrollReveal";
+import { AmbientTruckVideo } from "./AmbientTruckVideo";
 
 interface ResultsAndFaqProps {
   onOpenInquiry: (service?: string) => void;
@@ -198,9 +199,11 @@ export function ResultsAndFaq({ onOpenInquiry, onJumpDepot }: ResultsAndFaqProps
       {/* Bold cobalt animated CTA banner */}
       <section
         id="boshlash"
-        className="tk-cta-band"
+        className="tk-cta-band tk-has-ambient"
         aria-label="Buyurtma berish bo‘limi"
       >
+        <AmbientTruckVideo src="https://assets.mixkit.co/videos/33856/33856-720.mp4" opacity={0.28} />
+        <div className="tk-ambient-scrim is-cobalt" aria-hidden="true" />
         <div className="tk-cta-wave" aria-hidden="true" />
         <div className="tk-cta-marquee" aria-hidden="true">
           <div className="tk-cta-marquee-track">

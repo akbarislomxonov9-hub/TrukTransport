@@ -14,6 +14,7 @@ const CHAPTERS: ChapterItem[] = [
   { id: "globus", label: "3D Globus" },
   { id: "kuzatuv", label: "Kuzatuv" },
   { id: "jarayon", label: "Jarayon" },
+  { id: "truck-3d", label: "3D Fura" },
   { id: "flot", label: "Avtopark" },
   { id: "natijalar", label: "Natijalar" },
   { id: "savollar", label: "Savollar" },

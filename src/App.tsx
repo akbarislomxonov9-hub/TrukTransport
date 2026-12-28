@@ -13,6 +13,7 @@ import { SectionRail } from "./components/SectionRail";
 import { HighwayDivider, ScrollTopOrb } from "./components/MotionEffects";
 import { CargoJourneyTracker } from "./components/CargoJourneyTracker";
 import { GlobalLogisticsGlobe } from "./components/GlobalLogisticsGlobe";
+import { TruckStudio3D } from "./components/TruckStudio3D";
 
 const VIDEO_1080 =
   "https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/409763c0-95f4-49d3-a601-dc564d55072b.mp4";
@@ -687,6 +688,10 @@ export default function App() {
       <HighwayDivider tone="dark" reverse label="6 BOSQICHLI JARAYON" />
 
       <ProcessTimeline />
+
+      <HighwayDivider tone="dark" label="3D YUK MASHINASI STUDIYASI" />
+
+      <TruckStudio3D />
 
       <HighwayDivider tone="light" reverse label="AVTOPARK VA KONTEYNERLAR" />
 

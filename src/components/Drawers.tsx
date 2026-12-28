@@ -217,6 +217,25 @@ export function MenuDrawer({
               type="button"
               onClick={() => {
                 onClose();
+                document.getElementById("truck-3d")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="group flex items-center justify-between py-3.5 border-b border-white/12 text-left text-white hover:text-[#2f63ff] transition-colors cursor-pointer"
+            >
+              <span
+                className="text-2xl uppercase leading-none"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                3D Fura
+              </span>
+              <span className="text-xs font-mono text-white/50 group-hover:text-[#2f63ff] tabular-nums">
+                09
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
                 document.getElementById("flot")?.scrollIntoView({ behavior: "smooth" });
               }}
               className="group flex items-center justify-between py-3.5 border-b border-white/12 text-left text-white hover:text-[#2f63ff] transition-colors cursor-pointer"
@@ -228,7 +247,7 @@ export function MenuDrawer({
                 Avtopark
               </span>
               <span className="text-xs font-mono text-white/50 group-hover:text-[#2f63ff] tabular-nums">
-                09
+                10
               </span>
             </button>
 
@@ -247,7 +266,7 @@ export function MenuDrawer({
                 Aloqa
               </span>
               <span className="text-xs font-mono text-white/50 group-hover:text-[#2f63ff] tabular-nums">
-                10
+                11
               </span>
             </button>
 

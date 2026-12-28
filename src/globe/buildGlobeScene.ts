@@ -36,13 +36,13 @@ const HUBS: HubDef[] = [
 ];
 
 const REGION_COORDS: Record<GlobeRegionId, { lat: number; lon: number; dist: number }> = {
-  tashkent: { lat: 34, lon: 62, dist: 5.55 },
-  europe: { lat: 47, lon: 16, dist: 5.1 },
-  asia: { lat: 32, lon: 108, dist: 5.2 },
-  mideast: { lat: 27, lon: 49, dist: 5.0 },
+  tashkent: { lat: 34, lon: 62, dist: 6.75 },
+  europe: { lat: 47, lon: 16, dist: 6.35 },
+  asia: { lat: 32, lon: 108, dist: 6.45 },
+  mideast: { lat: 27, lon: 49, dist: 6.25 },
 };
 
-const GLOBE_R = 1.95;
+const GLOBE_R = 1.48;
 
 // Pre-allocated math helpers for zero GC inside render loop
 const _vPos = new THREE.Vector3();
@@ -187,6 +187,36 @@ function deriveEarthSurfaceMaps(
   return { roughnessMap, bumpMap };
 }
 
+/** Threshold cloud texture so faint background haze becomes 100% transparent over continents */
+function createCleanCloudAlpha(img: HTMLImageElement, maxAniso: number): THREE.CanvasTexture {
+  const w = 1024;
+  const h = 512;
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext("2d")!;
+  ctx.drawImage(img, 0, 0, w, h);
+  const imgData = ctx.getImageData(0, 0, w, h);
+  const d = imgData.data;
+
+  for (let i = 0; i < w * h; i++) {
+    const p = i * 4;
+    const lum = 0.299 * d[p] + 0.587 * d[p + 1] + 0.114 * d[p + 2];
+    const v = lum <= 58 ? 0 : Math.min(255, Math.round(((lum - 58) / 165) * 230));
+    d[p] = v;
+    d[p + 1] = v;
+    d[p + 2] = v;
+    d[p + 3] = 255;
+  }
+
+  ctx.putImageData(imgData, 0, 0);
+  const tex = new THREE.CanvasTexture(c);
+  tex.anisotropy = maxAniso;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.needsUpdate = true;
+  return tex;
+}
+
 /** Procedural realistic cratered Moon texture */
 function createMoonTexture(maxAniso: number): {
   map: THREE.CanvasTexture;
@@ -282,7 +312,7 @@ export function buildGlobeScene(host: HTMLElement): GlobeController {
 
   const width = Math.max(1, host.clientWidth);
   const height = Math.max(1, host.clientHeight);
-  const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 120);
+  const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 120);
 
   const initialPos = latLonToVec3(
     REGION_COORDS.tashkent.lat,
@@ -318,29 +348,29 @@ export function buildGlobeScene(host: HTMLElement): GlobeController {
     return d;
   };
 
-  // Cinematic solar lighting: strong warm sun key + subtle space fill + atmospheric rim
-  const sunDir = new THREE.Vector3(7.5, 4.2, 6.2).normalize();
-  const hemi = new THREE.HemisphereLight(0x8bbfff, 0x0b1120, 0.72);
+  // Cinematic solar lighting aimed at front-right of Eurasia so landmasses gleam vividly
+  const sunDir = new THREE.Vector3(8.5, 4.2, -1.8).normalize();
+  const hemi = new THREE.HemisphereLight(0xaad2ff, 0x1a2844, 0.98);
   scene.add(hemi);
 
-  const sunKey = new THREE.DirectionalLight(0xfff5e4, 2.75);
+  const sunKey = new THREE.DirectionalLight(0xfff6e8, 2.55);
   sunKey.position.copy(sunDir).multiplyScalar(14);
   scene.add(sunKey);
 
-  const spaceRim = new THREE.DirectionalLight(0x4b8dff, 0.85);
-  spaceRim.position.set(-10, -3, -8);
+  const spaceRim = new THREE.DirectionalLight(0x5292ff, 0.95);
+  spaceRim.position.set(-10, -2, 6);
   scene.add(spaceRim);
 
   // OrbitControls for interactive user exploration
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enablePan = false;
   controls.enableZoom = true;
-  controls.minDistance = 3.0;
-  controls.maxDistance = 9.0;
+  controls.minDistance = 3.1;
+  controls.maxDistance = 10.5;
   controls.enableDamping = !isSoftwareGl;
   controls.dampingFactor = 0.06;
   controls.autoRotate = !prefersReduced;
-  controls.autoRotateSpeed = 0.42;
+  controls.autoRotateSpeed = 0.36;
 
   let flyActive = false;
   let savedAutoRotate = controls.autoRotate;
@@ -360,26 +390,26 @@ export function buildGlobeScene(host: HTMLElement): GlobeController {
   const earthMat = track(
     new THREE.MeshStandardMaterial({
       map: fallbackMap,
-      roughness: 1.0,
-      metalness: 0.06,
-      bumpScale: 0.048,
-      envMapIntensity: 0.42,
+      roughness: 0.96,
+      metalness: 0.04,
+      bumpScale: 0.068,
+      envMapIntensity: 0.48,
     })
   );
   const earth = new THREE.Mesh(sphereGeo, earthMat);
   globeRoot.add(earth);
 
   // Realistic drifting Cloud layer slightly above surface
-  const cloudGeo = track(new THREE.SphereGeometry(GLOBE_R * 1.018, 64, 48));
+  const cloudGeo = track(new THREE.SphereGeometry(GLOBE_R * 1.016, 64, 48));
   const cloudMat = track(
     new THREE.MeshStandardMaterial({
       color: 0xffffff,
       transparent: true,
       opacity: 0,
       depthWrite: false,
-      roughness: 0.95,
+      roughness: 0.96,
       metalness: 0.0,
-      envMapIntensity: 0.25,
+      envMapIntensity: 0.2,
     })
   );
   const clouds = new THREE.Mesh(cloudGeo, cloudMat);
@@ -412,19 +442,18 @@ export function buildGlobeScene(host: HTMLElement): GlobeController {
     earthMat.needsUpdate = true;
   });
 
-  // Load clean drifting global cloud wisps texture (used as alphaMap so black = transparent)
+  // Load clean drifting global cloud wisps texture (thresholded alpha keeps continents sharp!)
   loader.load(earthCloudsUrl, (cTex) => {
     if (disposed) {
       cTex.dispose();
       return;
     }
-    cTex.anisotropy = maxAniso;
-    cTex.wrapS = THREE.RepeatWrapping;
-    cTex.needsUpdate = true;
-    track(cTex);
+    const cleanAlpha = createCleanCloudAlpha(cTex.image as HTMLImageElement, maxAniso);
+    cTex.dispose();
+    track(cleanAlpha);
 
-    cloudMat.alphaMap = cTex;
-    cloudMat.opacity = 0.62;
+    cloudMat.alphaMap = cleanAlpha;
+    cloudMat.opacity = 0.42;
     cloudMat.needsUpdate = true;
   });
 
@@ -519,19 +548,19 @@ export function buildGlobeScene(host: HTMLElement): GlobeController {
   track(moonMap);
   track(moonBump);
   const moon = new THREE.Mesh(
-    track(new THREE.SphereGeometry(0.24, 32, 24)),
+    track(new THREE.SphereGeometry(0.18, 32, 24)),
     track(
       new THREE.MeshStandardMaterial({
         map: moonMap,
         bumpMap: moonBump,
-        bumpScale: 0.018,
+        bumpScale: 0.016,
         roughness: 0.96,
         metalness: 0.0,
         envMapIntensity: 0.14,
       })
     )
   );
-  moon.position.set(4.5, 0.9, -1.8);
+  moon.position.set(2.95, 0.72, -1.0);
   moonPivot.add(moon);
 
   // Subtle orbital freight arcs & satellite track rings
@@ -604,10 +633,10 @@ export function buildGlobeScene(host: HTMLElement): GlobeController {
   ring1.add(satGroup);
 
   // Composite 3-part Hub Pins on real geographic coordinates
-  const stemGeo = track(new THREE.CylinderGeometry(0.012, 0.017, 0.14, 10));
-  const tipGeo = track(new THREE.SphereGeometry(0.04, 14, 12));
-  const tipGeoPrimary = track(new THREE.SphereGeometry(0.062, 16, 14));
-  const haloGeo = track(new THREE.RingGeometry(0.055, 0.088, 24));
+  const stemGeo = track(new THREE.CylinderGeometry(0.009, 0.013, 0.1, 10));
+  const tipGeo = track(new THREE.SphereGeometry(0.03, 14, 12));
+  const tipGeoPrimary = track(new THREE.SphereGeometry(0.048, 16, 14));
+  const haloGeo = track(new THREE.RingGeometry(0.042, 0.068, 24));
   const stemMat = track(
     new THREE.MeshStandardMaterial({ color: 0xf6ede1, roughness: 0.3, metalness: 0.8 })
   );
@@ -655,12 +684,12 @@ export function buildGlobeScene(host: HTMLElement): GlobeController {
     pin.quaternion.setFromUnitVectors(_vUp, _vNormal);
 
     const stem = new THREE.Mesh(stemGeo, stemMat);
-    stem.position.y = h.primary ? 0.09 : 0.06;
+    stem.position.y = h.primary ? 0.068 : 0.048;
     const tip = new THREE.Mesh(
       h.primary ? tipGeoPrimary : tipGeo,
       h.primary ? tipMatPrimary : tipMatBlue
     );
-    tip.position.y = h.primary ? 0.18 : 0.13;
+    tip.position.y = h.primary ? 0.135 : 0.098;
 
     const halo = new THREE.Mesh(
       haloGeo,
@@ -693,9 +722,9 @@ export function buildGlobeScene(host: HTMLElement): GlobeController {
     new THREE.MeshBasicMaterial({ color: 0xff8964, transparent: true, opacity: 0.82 })
   );
 
-  const podBoxGeo = track(new THREE.BoxGeometry(0.055, 0.04, 0.11));
-  const podNoseGeo = track(new THREE.SphereGeometry(0.024, 10, 8));
-  const podFinGeo = track(new THREE.BoxGeometry(0.095, 0.008, 0.032));
+  const podBoxGeo = track(new THREE.BoxGeometry(0.042, 0.032, 0.085));
+  const podNoseGeo = track(new THREE.SphereGeometry(0.018, 10, 8));
+  const podFinGeo = track(new THREE.BoxGeometry(0.072, 0.006, 0.025));
   const podMatIvory = track(
     new THREE.MeshStandardMaterial({
       color: 0xf6ede1,

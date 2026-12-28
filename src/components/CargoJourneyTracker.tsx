@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Check, Pause, Play, RotateCcw } from "lucide-react";
 import { Reveal } from "./ScrollReveal";
+import { AmbientTruckVideo } from "./AmbientTruckVideo";
 
 interface CargoJourneyTrackerProps {
   onOpenInquiry: (service?: string) => void;
@@ -129,10 +130,12 @@ export function CargoJourneyTracker({ onOpenInquiry }: CargoJourneyTrackerProps)
   return (
     <section
       id="kuzatuv"
-      className="tk-section tk-bg-dark tk-sim"
+      className="tk-section tk-bg-dark tk-sim tk-has-ambient"
       aria-label="Yuk yo‘lini kuzatish simulyatori"
     >
-      <div className="tk-container">
+      <AmbientTruckVideo src="https://assets.mixkit.co/videos/23852/23852-720.mp4" opacity={0.18} />
+      <div className="tk-ambient-scrim is-dark" aria-hidden="true" />
+      <div className="tk-container tk-above-ambient">
         <div className="tk-split-head">
           <Reveal>
             <p className="tk-kicker">Namuna simulyator · 6 nazorat nuqtasi</p>

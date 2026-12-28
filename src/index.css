@@ -1384,19 +1384,20 @@ body {
 
 /* Doimiy to‘liq 360° aylanuvchi 3D TRUK TRANSPORT logotipi */
 .tfoot-word-stage {
-  margin-top: clamp(28px, 4vw, 56px);
+  margin-top: clamp(28px, 4vw, 52px);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(18px, 3vw, 40px);
-  overflow: hidden;
-  padding: clamp(16px, 2.5vw, 28px) 0;
+  gap: clamp(14px, 2vw, 22px);
+  overflow: visible;
+  padding: clamp(14px, 2vw, 24px) 8px;
 }
 
 .tfoot-seal {
   position: relative;
-  width: clamp(78px, 8.8vw, 124px);
-  height: clamp(78px, 8.8vw, 124px);
+  width: clamp(72px, 7vw, 96px);
+  height: clamp(72px, 7vw, 96px);
   flex: 0 0 auto;
   display: grid;
   place-items: center;
@@ -1426,7 +1427,7 @@ body {
   color: #ffffff;
   font-family: "Archivo X", "Archivo", sans-serif;
   font-weight: 900;
-  font-size: clamp(14px, 1.8vw, 22px);
+  font-size: clamp(13px, 1.4vw, 18px);
   letter-spacing: -0.04em;
   display: grid;
   place-items: center;
@@ -1434,15 +1435,14 @@ body {
 }
 
 .tfoot-drum-viewport {
-  --drum-z: clamp(26px, 3.6vw, 52px);
-  perspective: 1100px;
-  flex: 1 1 auto;
-  min-width: 0;
-  height: clamp(54px, 9.8vw, 140px);
+  --drum-z: clamp(22px, 2.8vw, 42px);
+  perspective: 1200px;
+  width: 100%;
+  height: clamp(56px, 8.6vw, 126px);
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .tfoot-drum {
@@ -1459,13 +1459,15 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding-inline: 12px;
   font-family: "Archivo X", "Archivo", Impact, sans-serif;
   font-weight: 900;
-  font-stretch: 125%;
-  font-size: clamp(32px, 7.6vw, 128px);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
+  font-stretch: 112%;
+  font-size: clamp(20px, 5.4vw, 88px);
+  line-height: 1;
+  letter-spacing: -0.025em;
   text-transform: uppercase;
+  text-align: center;
   white-space: nowrap;
   user-select: none;
   backface-visibility: hidden;
@@ -1621,18 +1623,21 @@ body {
 
 @media (max-width: 680px) {
   .tfoot-word-stage {
-    flex-direction: column;
-    gap: 14px;
+    gap: 12px;
+    padding-inline: 4px;
   }
 
   .tfoot-drum-viewport {
     width: 100%;
-    height: clamp(46px, 13vw, 68px);
-    --drum-z: 22px;
+    height: clamp(44px, 11vw, 68px);
+    --drum-z: 20px;
   }
 
   .tfoot-drum-face {
-    font-size: clamp(26px, 8.5vw, 44px);
+    padding-inline: 4px;
+    font-size: clamp(19px, 6.2vw, 38px);
+    font-stretch: 105%;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -4198,6 +4203,325 @@ body {
   }
 }
 
+/* ============================================================================
+   Ambient Internet Truck Video Backdrops
+   ============================================================================ */
+.tk-has-ambient {
+  position: relative;
+  overflow: hidden;
+}
 
+.tk-ambient-vid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 0;
+}
 
+.tk-ambient-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
 
+.tk-ambient-scrim.is-dark {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 14, 23, 0.88) 0%,
+    rgba(11, 14, 23, 0.72) 50%,
+    rgba(11, 14, 23, 0.9) 100%
+  );
+}
+
+.tk-ambient-scrim.is-cobalt {
+  background: linear-gradient(
+    135deg,
+    rgba(24, 62, 200, 0.84) 0%,
+    rgba(47, 99, 255, 0.72) 55%,
+    rgba(15, 29, 78, 0.88) 100%
+  );
+}
+
+.tk-above-ambient {
+  position: relative;
+  z-index: 2;
+}
+
+.tk-reel-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tk-reel-chip.is-active {
+  background: #2f63ff;
+  border-color: #2f63ff;
+  color: #ffffff;
+}
+
+/* ============================================================================
+   Interactive 3D Heavy Semi-Truck Studio (#truck-3d)
+   ============================================================================ */
+.tk-studio {
+  position: relative;
+  width: 100%;
+  height: min(88vh, 800px);
+  min-height: 520px;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 50% 42%,
+    #1b2338 0%,
+    #0e1320 58%,
+    #070a12 100%
+  );
+  color: #ffffff;
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+}
+
+.tk-studio-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: grab;
+}
+
+.tk-studio-canvas:active {
+  cursor: grabbing;
+}
+
+.tk-studio-head {
+  position: absolute;
+  top: clamp(24px, 4vw, 44px);
+  left: clamp(20px, 4vw, 56px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tk-studio-kicker {
+  margin: 0 0 8px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(246, 237, 225, 0.65);
+}
+
+.tk-studio-title {
+  margin: 0;
+  font-family: "Anton", Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(32px, 4.2vw, 58px);
+  line-height: 0.96;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.tk-studio-title span {
+  color: #e27657;
+}
+
+.tk-studio-dock-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translate3d(-50%, 0, 0);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: min(960px, 94vw);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tk-studio-dock-wrap.is-collapsed {
+  transform: translate3d(-50%, calc(100% - 30px), 0);
+}
+
+.tk-studio-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 14px;
+  border-radius: 999px 999px 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 0;
+  background: rgba(12, 17, 30, 0.94);
+  color: rgba(255, 255, 255, 0.85);
+  font-family: "Manrope", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tk-studio-dock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(12, 17, 30, 0.94);
+}
+
+.tk-studio-swatches,
+.tk-studio-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tk-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.tk-swatch:hover {
+  transform: scale(1.12);
+}
+
+.tk-swatch.is-active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px #2f63ff;
+  transform: scale(1.1);
+}
+
+.tk-studio-sep {
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.tk-studio-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.84);
+  font-family: "Manrope", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 11.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.tk-studio-btn:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+}
+
+.tk-studio-btn.is-active {
+  background: #2f63ff;
+  border-color: #2f63ff;
+  color: #ffffff;
+}
+
+/* ============================================================================
+   Hero & Section Extra Kinetic Polish (never touches scrubbed .truk-video)
+   ============================================================================ */
+.truk-nav {
+  animation: tkHeroNavIn 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.truk-nav-link {
+  position: relative;
+}
+
+.truk-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: #2f63ff;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.truk-nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.truk-pill-btn {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+}
+
+.truk-pill-btn:hover {
+  transform: translateY(-2px);
+}
+
+.truk-card {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+
+.truk-card:hover {
+  transform: translateY(-6px);
+}
+
+.tk-stat-cell {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+
+.tk-stat-cell:hover {
+  transform: translateY(-4px);
+}
+
+@keyframes tkHeroNavIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (max-width: 680px) {
+  .tk-studio {
+    height: 76vh;
+    min-height: 460px;
+  }
+
+  .tk-studio-dock {
+    border-radius: 18px;
+    padding: 8px;
+  }
+
+  .tk-studio-sep {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .truk-nav {
+    animation: none !important;
+  }
+  .truk-card:hover,
+  .tk-stat-cell:hover {
+    transform: none !important;
+  }
+}
